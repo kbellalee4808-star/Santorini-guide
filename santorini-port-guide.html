@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>산토리니 기항지 하루 코스 · Cruise Port Guide</title>
+<style>
+/* ===== Fonts ===== */
+@font-face{
+  font-family:'GmarketSansBold';
+  src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansBold.woff') format('woff');
+  font-weight:normal;font-style:normal;font-display:swap;
+}
+@font-face{
+  font-family:'GmarketSansMedium';
+  src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansMedium.woff') format('woff');
+  font-weight:normal;font-style:normal;font-display:swap;
+}
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap');
+
+/* ===== Tokens ===== */
+:root{
+  --navy:#1B3A5C;
+  --navy-soft:#2A5077;
+  --gold:#D4A94A;
+  --gold-deep:#B68C2E;
+  --ivory:#FAF7F2;
+  --aegean:#3E78A8;
+  --aegean-soft:#EAF1F7;
+  --ink:#2A2A2A;
+  --line:#E7E0D6;
+  --white:#FFFFFF;
+}
+
+/* ===== Base ===== */
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:'Noto Sans KR',sans-serif;
+  background:var(--ivory);
+  color:var(--ink);
+  line-height:1.65;
+  word-break:keep-all;
+  min-height:100dvh;
+  padding-bottom:env(safe-area-inset-bottom);
+}
+.wrap{max-width:520px;margin:0 auto;background:var(--ivory);min-height:100dvh;}
+
+/* ===== Hero ===== */
+.hero{
+  position:relative;
+  background:linear-gradient(160deg,var(--navy) 0%,var(--navy-soft) 100%);
+  color:var(--white);
+  padding:calc(54px + env(safe-area-inset-top)) 26px 64px;
+  overflow:hidden;
+  text-align:center;
+}
+.hero::after{
+  content:"";
+  position:absolute;left:0;right:0;bottom:-1px;height:34px;
+  background:var(--ivory);
+  border-radius:50% 50% 0 0/100% 100% 0 0;
+}
+.domes{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);display:flex;gap:14px;opacity:.85;}
+.dome{width:34px;height:42px;position:relative;}
+.dome i{position:absolute;bottom:0;width:100%;height:22px;background:var(--white);border-radius:3px;}
+.dome b{position:absolute;top:0;left:50%;transform:translateX(-50%);width:30px;height:24px;background:var(--aegean);border-radius:50% 50% 18% 18%;}
+.dome.m{transform:scale(1.25);z-index:2;}
+.dome.m b{background:#4E8BC0;}
+
+.eyebrow{
+  font-family:'GmarketSansMedium',sans-serif;
+  letter-spacing:.32em;font-size:11px;
+  color:var(--gold);margin-bottom:14px;text-transform:uppercase;
+}
+.hero h1{
+  font-family:'GmarketSansBold',sans-serif;
+  font-size:42px;line-height:1.05;letter-spacing:.01em;margin-bottom:6px;
+}
+.hero .en{
+  font-family:'GmarketSansMedium',sans-serif;
+  font-size:13px;letter-spacing:.42em;color:rgba(255,255,255,.6);margin-bottom:18px;
+}
+.hero .sub{font-size:15px;color:rgba(255,255,255,.92);}
+.facts{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:22px;position:relative;z-index:2;}
+.chip{
+  background:rgba(255,255,255,.12);
+  border:1px solid rgba(255,255,255,.22);
+  padding:8px 14px;border-radius:30px;font-size:12.5px;
+  font-family:'GmarketSansMedium',sans-serif;
+}
+
+/* ===== Content ===== */
+.body{padding:6px 20px 40px;}
+
+/* alert */
+.alert{
+  background:var(--white);
+  border:1.5px solid var(--gold);
+  border-radius:18px;
+  padding:20px 18px;
+  margin:18px 0 26px;
+  box-shadow:0 6px 22px rgba(27,58,92,.07);
+}
+.alert h3{
+  font-family:'GmarketSansBold',sans-serif;
+  color:var(--gold-deep);font-size:14px;letter-spacing:.02em;
+  margin-bottom:14px;display:flex;align-items:center;gap:7px;
+}
+.alert .row{display:flex;gap:11px;align-items:flex-start;padding:10px 0;}
+.alert .row+.row{border-top:1px dashed var(--line);}
+.alert .ic{font-size:18px;line-height:1.4;flex-shrink:0;}
+.alert .tx{font-size:14px;}
+.alert .tx b{color:var(--navy);font-family:'GmarketSansMedium',sans-serif;}
+
+/* ===== PRO TIPS (signature) ===== */
+.tips{
+  background:linear-gradient(155deg,#1B3A5C 0%,#2E5A80 100%);
+  color:var(--white);
+  border-radius:22px;
+  padding:26px 22px 24px;
+  margin:0 0 30px;
+  position:relative;
+  overflow:hidden;
+  box-shadow:0 10px 30px rgba(27,58,92,.22);
+}
+.tips::before{
+  content:"";position:absolute;top:-40px;right:-40px;
+  width:150px;height:150px;border-radius:50%;
+  background:radial-gradient(circle,rgba(212,169,74,.28),transparent 70%);
+}
+.tips .kicker{
+  font-family:'GmarketSansMedium',sans-serif;
+  font-size:11px;letter-spacing:.28em;color:var(--gold);margin-bottom:6px;position:relative;
+}
+.tips h3{
+  font-family:'GmarketSansBold',sans-serif;font-size:22px;margin-bottom:6px;position:relative;
+}
+.tips .lead{font-size:13px;color:rgba(255,255,255,.72);margin-bottom:18px;position:relative;}
+.tip{
+  position:relative;display:flex;gap:13px;align-items:flex-start;
+  padding:13px 0;border-top:1px solid rgba(255,255,255,.13);
+}
+.tip .n{
+  flex-shrink:0;width:26px;height:26px;border-radius:50%;
+  background:var(--gold);color:var(--navy);
+  font-family:'GmarketSansBold',sans-serif;font-size:13px;
+  display:flex;align-items:center;justify-content:center;margin-top:1px;
+}
+.tip .t{font-size:14px;line-height:1.6;}
+.tip .t b{font-family:'GmarketSansMedium',sans-serif;color:#FFE7B0;}
+.tips .punch{
+  position:relative;margin-top:18px;padding:14px 16px;
+  background:rgba(212,169,74,.16);border:1px solid rgba(212,169,74,.4);
+  border-radius:14px;font-family:'GmarketSansMedium',sans-serif;
+  font-size:14px;text-align:center;
+}
+
+/* section label */
+.seclabel{
+  font-family:'GmarketSansBold',sans-serif;
+  color:var(--navy);font-size:18px;margin:4px 0 22px;
+  display:flex;align-items:center;gap:10px;
+}
+.seclabel::after{content:"";flex:1;height:1.5px;background:var(--line);}
+
+/* timeline */
+.tl{position:relative;padding-left:48px;}
+.tl::before{
+  content:"";position:absolute;left:17px;top:14px;bottom:30px;
+  width:2px;background:linear-gradient(var(--gold),var(--gold) 60%,var(--line));
+}
+.step{position:relative;margin-bottom:18px;}
+.num{
+  position:absolute;left:-48px;top:0;
+  width:36px;height:36px;border-radius:50%;
+  background:var(--gold);color:var(--white);
+  font-family:'GmarketSansBold',sans-serif;font-size:15px;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 3px 8px rgba(212,169,74,.4);z-index:2;
+}
+.card{
+  background:var(--white);border:1px solid var(--line);
+  border-radius:16px;padding:16px 17px;
+  box-shadow:0 4px 14px rgba(27,58,92,.05);
+}
+.card h4{
+  font-family:'GmarketSansMedium',sans-serif;
+  color:var(--navy);font-size:16px;margin-bottom:5px;
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+}
+.card p{font-size:13.5px;color:#555;}
+.card p b{color:var(--navy);}
+.tag{
+  font-family:'GmarketSansMedium',sans-serif;
+  font-size:11px;background:var(--aegean-soft);color:var(--aegean);
+  padding:3px 9px;border-radius:20px;white-space:nowrap;
+}
+.tag.cash{background:#FBF1DC;color:var(--gold-deep);}
+
+/* map button */
+.maplink{
+  display:flex;align-items:center;justify-content:center;gap:7px;
+  margin-top:12px;min-height:50px;
+  background:var(--navy);color:var(--white);
+  font-family:'GmarketSansMedium',sans-serif;font-size:14px;
+  border-radius:12px;text-decoration:none;
+  transition:background .15s ease;
+}
+.maplink:active{background:var(--navy-soft);}
+.maplink span{color:var(--gold);}
+
+/* cost box */
+.cost{
+  background:var(--white);border:1px solid var(--line);
+  border-radius:20px;padding:24px 22px;margin:34px 0 8px;
+  box-shadow:0 4px 14px rgba(27,58,92,.05);
+}
+.cost h3{font-family:'GmarketSansBold',sans-serif;color:var(--navy);font-size:16px;margin-bottom:16px;display:flex;gap:8px;align-items:center;}
+.cost .li{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px;}
+.cost .li:last-child{border-bottom:0;}
+.cost .li b{font-family:'GmarketSansMedium',sans-serif;color:var(--gold-deep);}
+.cost .note{margin-top:14px;font-size:12px;color:#8A8272;}
+
+/* footer */
+.foot{text-align:center;padding:40px 24px calc(48px + env(safe-area-inset-bottom));}
+.foot .quote{font-style:italic;color:var(--gold-deep);font-size:14px;margin-bottom:20px;line-height:1.7;}
+.foot .cta{
+  display:inline-flex;align-items:center;gap:8px;min-height:50px;
+  background:var(--gold);color:var(--white);
+  font-family:'GmarketSansBold',sans-serif;font-size:14px;
+  padding:0 30px;border-radius:30px;text-decoration:none;
+  box-shadow:0 6px 18px rgba(212,169,74,.35);
+}
+.foot .cta:active{background:var(--gold-deep);}
+.foot .sig{margin-top:24px;font-family:'GmarketSansMedium',sans-serif;color:var(--navy);font-size:13px;letter-spacing:.05em;}
+.foot .tiny{margin-top:6px;font-size:11px;color:#A99E8C;}
+
+@media (max-width:520px){
+  .hero h1{font-size:36px;}
+  .hero{padding-left:20px;padding-right:20px;}
+  .tips h3{font-size:20px;}
+}
+@media (max-width:340px){
+  .hero h1{font-size:31px;}
+  .chip{font-size:11.5px;padding:7px 11px;}
+  .tl{padding-left:44px;}
+  .num{left:-44px;width:32px;height:32px;font-size:14px;}
+  .body{padding-left:16px;padding-right:16px;}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="eyebrow">Cruise Port Guide</div>
+    <h1>산토리니</h1>
+    <div class="en">S A N T O R I N I</div>
+    <p class="sub">기항지 하루 완벽 코스 · 이아 → 피라</p>
+    <div class="facts">
+      <div class="chip">⛴️ 텐더 입항</div>
+      <div class="chip">🚠 케이블카 €10</div>
+      <div class="chip">🚌 버스 €2.2</div>
+    </div>
+    <div class="domes" aria-hidden="true">
+      <div class="dome"><b></b><i></i></div>
+      <div class="dome m"><b></b><i></i></div>
+      <div class="dome"><b></b><i></i></div>
+    </div>
+  </header>
+
+  <main class="body">
+
+    <!-- ALERT -->
+    <section class="alert">
+      <h3>⚠️ 시간 체크는 이것만은 꼭!</h3>
+      <div class="row">
+        <div class="ic">⭐️</div>
+        <div class="tx"><b>이아에서 최소 2시간 전 출발!</b><br>크루즈 출항 시간 확인하고 역산. 케이블카가 밀릴 수 있어요.</div>
+      </div>
+      <div class="row">
+        <div class="ic">🫏</div>
+        <div class="tx"><b>케이블카 너무 밀리면 → 동키(당나귀) 계단으로!</b><br>줄이 감당 안 되면 계단길로 내려오는 방법도 있어요.</div>
+      </div>
+      <div class="row">
+        <div class="ic">⏰</div>
+        <div class="tx"><b>마지막 텐더 시간 꼭 체크!</b><br>놓치면 배를 못 타요. 여유 있게 움직이기.</div>
+      </div>
+      <div class="row">
+        <div class="ic">💶</div>
+        <div class="tx"><b>버스비 €2.2는 현금만!</b><br>잔돈(동전·소액 지폐) 미리 준비. 카드 안 됨.</div>
+      </div>
+    </section>
+
+    <!-- PRO TIPS -->
+    <section class="tips">
+      <div class="kicker">BELLA'S TIP</div>
+      <h3>🍯 남들과 반대로 움직이기</h3>
+      <p class="lead">이 하나로 줄 서는 시간을 확 줄일 수 있어요.</p>
+
+      <div class="tip"><div class="n">1</div><div class="t"><b>텐더 일찍 내릴 필요 없어요.</b> 밥 먹고 11시 이후에 내리면 케이블카가 안 밀려요.</div></div>
+      <div class="tip"><div class="n">2</div><div class="t"><b>피라는 나중에, 바로 이아로!</b> 사람들은 피라 먼저 보고 오후에 이아로 넘어가요.</div></div>
+      <div class="tip"><div class="n">3</div><div class="t"><b>이아 사진·구경 다 하고,</b> 남들이 이아로 올 때 나는 피라로 넘어오기.</div></div>
+      <div class="tip"><div class="n">4</div><div class="t"><b>케이블카도 늦게.</b> 남들 다 내려갈 때 기다렸다가 여유 있게 내려오기.</div></div>
+
+      <div class="punch">👉 핵심은 &lsquo;사람들과 반대 방향&rsquo;으로 움직이는 것!</div>
+    </section>
+
+    <!-- ROUTE -->
+    <h2 class="seclabel">하루 동선 12단계</h2>
+    <div class="tl">
+
+      <div class="step"><div class="num">1</div><div class="card">
+        <h4>텐더 하선 <span class="tag">11시 이후 추천</span></h4>
+        <p>서두를 필요 없어요. 밥 먹고 11시 이후에 내리면 케이블카가 덜 밀립니다.</p>
+      </div></div>
+
+      <div class="step"><div class="num">2</div><div class="card">
+        <h4>케이블카 탑승 <span class="tag">편도 €10</span></h4>
+        <p>항구에서 케이블카로 피라(Fira) 위까지 올라갑니다.</p>
+      </div></div>
+
+      <div class="step"><div class="num">3</div><div class="card">
+        <h4>아틀란티스 호텔 방향</h4>
+        <p>케이블카에서 내려 <b>왼쪽</b>으로. 아틀란티스 호텔 쪽으로 걸어가세요. <b>가는 길 풍경이 예뻐요.</b></p>
+        <a class="maplink" href="https://maps.app.goo.gl/k6apaX5pj7PiDHQR7?g_st=ic" target="_blank" rel="noopener"><span>📍</span> 아틀란티스 호텔 지도</a>
+      </div></div>
+
+      <div class="step"><div class="num">4</div><div class="card">
+        <h4>피라 버스정류장 <span class="tag cash">현금 €2.2</span></h4>
+        <p>이아(Oia)행 버스 탑승. <b>피라는 지금 구경하지 말고 바로 이아로!</b></p>
+        <a class="maplink" href="https://maps.app.goo.gl/ShoQrkLLsBSuiRRU6?g_st=ic" target="_blank" rel="noopener"><span>📍</span> 피라 버스정류장 지도</a>
+      </div></div>
+
+      <div class="step"><div class="num">5</div><div class="card">
+        <h4>이아 도착</h4>
+        <p>이아 마을 도착. 성당 쪽으로 올라갑니다.</p>
+      </div></div>
+
+      <div class="step"><div class="num">6</div><div class="card">
+        <h4>오른쪽 길</h4>
+        <p>성당을 등지고 <b>오른쪽</b> 길로 진입.</p>
+      </div></div>
+
+      <div class="step"><div class="num">7</div><div class="card">
+        <h4>파란 지붕 포토존 <span class="tag">대기 30분~1시간</span></h4>
+        <p>산토리니 시그니처 블루돔. 줄이 깁니다.</p>
+        <a class="maplink" href="https://maps.app.goo.gl/HGTyniCvzkPoTAaAA?g_st=ipc" target="_blank" rel="noopener"><span>📍</span> 파란 지붕 포토존 지도</a>
+      </div></div>
+
+      <div class="step"><div class="num">8</div><div class="card">
+        <h4>이아 성 (Oia Castle)</h4>
+        <p>갈림길에서 <b>아래쪽</b>으로 내려가세요.</p>
+      </div></div>
+
+      <div class="step"><div class="num">9</div><div class="card">
+        <h4>카페에서 한숨</h4>
+        <p>성당을 등지고 <b>왼쪽편</b>에 위치.</p>
+        <a class="maplink" href="https://maps.app.goo.gl/r8PJuSU73QToJ1Am7?g_st=ipc" target="_blank" rel="noopener"><span>📍</span> 카페 지도</a>
+      </div></div>
+
+      <div class="step"><div class="num">10</div><div class="card">
+        <h4>다시 이아 버스터미널 <span class="tag cash">현금 €2.2</span></h4>
+        <p>사진 다 찍었으면, 남들 이아 올 때 피라로! 티켓 끊고 버스 탑승.</p>
+        <a class="maplink" href="https://maps.app.goo.gl/ZqaBuXzFw88tZp728?g_st=ipc" target="_blank" rel="noopener"><span>📍</span> 이아 버스터미널 지도</a>
+      </div></div>
+
+      <div class="step"><div class="num">11</div><div class="card">
+        <h4>피라 마을 둘러보기</h4>
+        <p>이제 여유롭게 피라 구경. 남들 다 내려갈 때 기다렸다 케이블카로 늦게 내려오기.</p>
+      </div></div>
+
+      <div class="step"><div class="num">12</div><div class="card">
+        <h4>크루즈 복귀</h4>
+        <p><b>마지막 텐더 시간</b> 체크하고 배로 복귀. 수고하셨어요! 🛳️</p>
+      </div></div>
+
+    </div>
+
+    <!-- COST -->
+    <section class="cost">
+      <h3>💰 비용 요약 (1인 기준)</h3>
+      <div class="li"><span>케이블카 (편도)</span><b>€10</b></div>
+      <div class="li"><span>버스 피라→이아 (편도)</span><b>€2.2 현금</b></div>
+      <div class="li"><span>버스 이아→피라 (편도)</span><b>€2.2 현금</b></div>
+      <div class="li"><span>케이블카 하산</span><b>€10</b></div>
+      <p class="note">※ 버스비는 꼭 현금(동전·소액)으로! 케이블카가 너무 밀리면 동키 계단길도 방법이에요.</p>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="foot">
+    <p class="quote">"누군가를 따라하는 게 아닌,<br>나답게 움직이는 여행."</p>
+    <a class="cta" href="https://open.kakao.com/o/sbJudavg" target="_blank" rel="noopener">☕ 크루즈 여행 궁금하면 DM 주세요</a>
+    <div class="sig">Bella · 벨라</div>
+    <div class="tiny">Cruise Nomad · Living between oceans & cities</div>
+  </footer>
+
+</div>
+</body>
+</html>
